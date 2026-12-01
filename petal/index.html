@@ -468,7 +468,21 @@ const SOURCES = {
   kidssupplies: mkSource('KidsHealth, supplies', 'KidsHealth: Period supplies (teen page)', 'https://kidshealth.org/CHOC/en/teens/supplies.html', READ_NOW,
     'What pads, tampons, and cups are, the advice on unscented pads and not flushing products, and its change-timing numbers were read on this page.'),
   kidsprob: mkSource('KidsHealth, menstrual problems', 'KidsHealth: Menstrual problems (teen page, copy hosted by Akron Children\'s)', 'https://akronchildrens.org/kidshealth/en/teens/menstrual-problems.html', READ_NOW,
-    'The sections on PMS, irregular periods, and when to call a doctor were read on this page.')
+    'The sections on PMS, irregular periods, and when to call a doctor were read on this page.'),
+  houghtonrectal: mkSource('Gut, 2002', 'Houghton et al.: The menstrual cycle affects rectal sensitivity in patients with IBS but not healthy volunteers', 'https://pubmed.ncbi.nlm.nih.gov/11889064/', '2026-12-01',
+    'The abstract and study details were checked. It followed 29 adult women with IBS across one cycle; it does not establish that every person with period-related rectal pain has IBS.'),
+  proctalgia: mkSource('CMAJ, 2013', 'CMAJ: Proctalgia fugax', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3602260/', '2026-12-01',
+    'The clinical review was checked for the definition, duration, possible triggers, and prevalence estimate. Prevalence estimates vary between studies.'),
+  ibscycle: mkSource('Gastroenterology review, 2015', 'Symptomatology of irritable bowel syndrome and inflammatory bowel disease during the menstrual cycle', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4527267/', '2026-12-01',
+    'The review was checked for menstrual-cycle patterns, prostaglandins, and limits in what is known about the mechanism.'),
+  clevelandgut: mkSource('Cleveland Clinic', 'Cleveland Clinic: Here’s the Deal with Period Poops', 'https://health.clevelandclinic.org/why-do-you-poop-more-on-your-period', '2026-12-01',
+    'The patient-friendly explanation of prostaglandins, bowel changes, and progesterone was checked.'),
+  mribloat: mkSource('Gastroenterology, 2017', 'Major et al.: Colon hypersensitivity to distension, rather than excessive gas production, produces carbohydrate-related symptoms in IBS', 'https://pubmed.ncbi.nlm.nih.gov/27746233/', '2026-12-01',
+    'The MRI trial abstract was checked. It studied carbohydrate challenges in adults with IBS and controls, not menstrual bloating specifically.'),
+  endometriosis: mkSource('NHS', 'NHS: Endometriosis', 'https://www.nhs.uk/conditions/endometriosis/', '2026-12-01',
+    'The symptoms and advice to seek assessment for pain with bowel movements were checked.'),
+  rcogendo: mkSource('RCOG', 'RCOG: Endometriosis', 'https://www.rcog.org.uk/for-the-public/browse-our-patient-information/endometriosis/', '2026-12-01',
+    'The information about cyclical pain with bowel movements and bleeding from the bowel was checked.')
 };
 
 /* ================= 2. Small helpers ================= */
@@ -1378,6 +1392,65 @@ function openHelp() { openInfoDialog('When to get help', helpNodes()); }
    Markup inside text: {{term|shown words}} = glossary button, [[s:key]] = numbered source marker, [[a:id|words]] = link to another article.
    Block types: a string is a paragraph; {ex} an example; {ul} / {ol} lists; {note} a callout; {urgentPanel:true} the urgent-help panel. */
 const ARTICLES = [
+  {
+    id: 'rectal-pain', cat: 'Health information',
+    title: 'The Period Pain Nobody Talks About: Rectal Cramps, Gas & Bloating',
+    summary: 'Why your bowel and pelvic area can feel different during a period, what research says about sudden rectal pain, and when to ask for help.',
+    sources: ['houghtonrectal', 'proctalgia', 'ibscycle', 'clevelandgut', 'mribloat', 'endometriosis', 'rcogendo'],
+    related: ['help', 'started'],
+    intro: [
+      `A period can bring cramps in places people do not always expect. You might feel unusually bloated, notice more gas, or get a sudden sharp cramp or jolt of pain around your anus or deep in your rectum. For some people, these symptoms are most noticeable during the first few days of bleeding. It can be surprising, uncomfortable, and awkward to describe — but it is a real kind of symptom, and you are allowed to ask about it.`,
+      `The bowel, uterus, nerves, and pelvic floor share a crowded space and communicate through overlapping pathways. That helps explain why period-related changes can be felt in more than one place. It does not mean every rectal pain is caused by a period, though, and this article cannot diagnose the cause.`
+    ],
+    sections: [
+      { tag: 'What may be happening', h: 'Why your period can affect your gut', blocks: [
+        `During menstruation, the body makes more {{prostaglandins}}. These chemical messengers help the uterus contract and shed its lining. They can also influence the digestive tract: bowel movements may become more frequent or stools may become looser, and some people notice diarrhea, abdominal cramps, or bloating. Researchers think prostaglandins may also make gut-sensing nerves more responsive, but the exact pathways are still being studied.[[s:clevelandgut]][[s:ibscycle]]`,
+        `Hormone timing matters, too. Progesterone is higher during the part of the cycle after ovulation and has been linked with slower gut movement and firmer stools in some studies. Around the start of a period, progesterone levels fall while prostaglandin activity rises. It is therefore too simple to say that the progesterone drop itself traps gas: bowel changes vary, and the research does not show one single explanation for every person's bloating.[[s:clevelandgut]][[s:ibscycle]]`,
+        { ex: `One person may have looser, more frequent bowel movements on day 1. Another may feel constipated or bloated. Someone else may notice no digestive change at all. These differences do not mean anyone is doing something wrong.` }
+      ] },
+      { tag: 'A name for one kind of pain', h: 'What is proctalgia fugax?', blocks: [
+        `Proctalgia fugax (pronounced prok-TAL-jee-uh FYOO-gaks) is a medical term for sudden, brief episodes of pain felt in the anus or lower rectum. An episode usually lasts seconds to minutes, then goes away completely, with no pain between episodes. A muscle spasm in the anal sphincter or pelvic floor is one possible explanation, but the cause is not fully understood.[[s:proctalgia]]`,
+        `Reviews report prevalence estimates ranging roughly from 8% to 18%, although estimates vary depending on how the condition is studied. The CMAJ review describes it as more commonly reported in women. Menstruation is listed as a possible trigger, alongside things such as stress, constipation, or a bowel movement. A possible trigger is not proof that a particular sharp pain is proctalgia fugax.[[s:proctalgia]]`,
+        { note: `The name describes a pattern of brief, recurring pain after other causes have been considered. It is not a label to give yourself based on one symptom. New, severe, frequent, or ongoing anal or rectal pain deserves a proper assessment.` }
+      ] },
+      { tag: 'What the research found', h: 'Why some people feel it more strongly', blocks: [
+        `A particularly useful study by Houghton and colleagues, published in the journal Gut in 2002, measured rectal sensitivity at different points in the menstrual cycle. The researchers studied 29 adult women with irritable bowel syndrome (IBS). In that group, rectal sensitivity increased during menstruation, and abdominal pain and bloating were worse than during several other cycle phases.[[s:houghtonrectal]]`,
+        `The researchers compared their findings with earlier work in healthy volunteers. That earlier study found that menstrual-cycle changes did not measurably change rectal sensitivity in the healthy group, even though stools became looser during menstruation. In other words, bowel habits can change without the rectum necessarily becoming more sensitive.[[s:houghtonrectal]]`,
+        `This is an important clue, not a rule for everyone. The IBS study was small and involved adults who already had IBS; it cannot tell us how common menstrual rectal sensitivity is among teenagers or people without IBS. It does suggest that an already sensitive gut may respond more strongly to normal cycle-related changes.`
+      ] },
+      { tag: 'Understanding bloating', h: 'Can bloating feel bigger than the amount of gas?', blocks: [
+        `Yes, sometimes the sensation and the amount of gas do not match. In a 2017 study, researchers used MRI to measure bowel contents after adults with IBS and healthy volunteers drank certain fermentable carbohydrates. The groups had similar measured physiological responses, but people with IBS reported symptoms more often. The researchers concluded that sensitivity to bowel stretching — called visceral hypersensitivity — could explain symptoms better than simply making more gas.[[s:mribloat]]`,
+        `That study was not about periods, so it cannot prove that menstrual bloating is only a sensation or that there is no extra gas. It does show why a normal amount of gas or stretching can feel much more uncomfortable to someone whose gut is sensitive. The feeling is real even when a scan does not show unusually high gas levels.`
+      ] },
+      { tag: 'When to get checked', h: 'When it may be more than an ordinary period symptom', blocks: [
+        `A brief symptom that appears around a period and settles may be related to ordinary cycle changes. But do not automatically blame your period if pain keeps happening after bleeding ends, is getting worse, repeatedly interrupts school or sleep, or happens when you have a bowel movement. Painful or difficult bowel movements are called {{dyschezia}}.[[s:endometriosis]][[s:rcogendo]]`,
+        `One possible cause a clinician may consider is bowel endometriosis, which is when tissue similar to the lining of the uterus grows on or in the bowel. Symptoms can include pain when opening the bowels, especially around a period, and sometimes bleeding from the rectum during menstruation. IBS and other bowel or anal conditions can cause overlapping symptoms too. These signs do not prove endometriosis; they are reasons to talk with a healthcare professional.[[s:endometriosis]][[s:rcogendo]]`,
+        { ul: [
+          `Pain with bowel movements, especially if it follows a monthly pattern`,
+          `Rectal bleeding or blood in your stool — do not assume this is menstrual blood`,
+          `Pain that continues after your period, happens at other times in the month, or is becoming more frequent`,
+          `Bloating, constipation, or diarrhea that keeps returning or affects daily activities`,
+          `Pain that is severe, new, or stops you from doing usual activities`
+        ] },
+        `Tell a trusted adult and arrange medical advice if any of these apply. Seek urgent medical care for severe or rapidly worsening pain, fainting, fever with significant abdominal or pelvic pain, or heavy rectal bleeding. You do not need to wait until symptoms become unbearable to ask for help.`
+      ] },
+      { tag: 'Comfort measures', h: 'What may help', blocks: [
+        `A few gentle measures may make period-related bowel discomfort easier to manage:`,
+        { ul: [
+          `Heat: a warm pack on the lower belly or lower back may ease menstrual cramps. Keep a comfortable layer between the pack and your skin.`,
+          `Gentle movement: an easy walk or light stretching may help some people with gas and general cramping. Rest if movement makes the pain worse.`,
+          `Relax the pelvic floor: breathe slowly, let your belly soften, and avoid straining or forcing a bowel movement. A warm bath may help you feel more relaxed.`,
+          `For gas: simethicone is an over-the-counter product some people use for gas discomfort. Ask a pharmacist or trusted adult whether it is suitable for you and follow the package directions.`,
+          `For menstrual cramps: anti-inflammatory medicines such as ibuprofen can reduce prostaglandin production and help period pain for some people. They are not suitable for everyone, including some people with stomach, kidney, bleeding, or medication-related problems. Check with a healthcare professional or pharmacist and follow the label; do not take more than directed.`
+        ] },
+        { note: `If the pain is mainly rectal, keeps returning, or comes with painful bowel movements or bleeding, comfort measures are not a substitute for finding out why it is happening.` }
+      ] },
+      { h: 'The important takeaway', blocks: [
+        `Your uterus and digestive system can influence each other during a period. Prostaglandins can change bowel activity, and research suggests that rectal sensitivity may rise during menstruation in some adults with IBS. Proctalgia fugax is one possible explanation for brief, sudden rectal pain, but it is not the only one.`,
+        `You are not being dramatic for noticing pain in an unexpected place. Pay attention to whether it is brief or persistent, whether it happens only around your period, and whether bowel movements are painful. If it worries you or affects your day, tell someone you trust and ask a healthcare professional. Petal can help you keep a simple note of when symptoms happen, but it cannot identify their cause.`
+      ] }
+    ]
+  },
   {
     id: 'started', cat: 'Basics', title: 'I think my period started: now what?',
     summary: 'What a first period can look like, what to do in the first hour, and when it makes sense to ask someone.',
